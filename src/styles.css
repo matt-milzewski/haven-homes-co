@@ -405,9 +405,19 @@ summary:focus-visible {
   position: relative;
   z-index: 2;
   display: flex;
-  padding: 10rem max(2rem, calc((100vw - 1160px) / 2)) 4.5rem max(1.25rem, calc((100vw - 1160px) / 2));
+  /* Left edge lines up with the 1160px content container; right side is a fixed gutter
+     so the copy column keeps its width on wide viewports. */
+  padding: 10rem clamp(2rem, 4vw, 4rem) 4.5rem max(1.25rem, calc((100vw - 1160px) / 2));
   flex-direction: column;
   justify-content: center;
+  container-type: inline-size;
+}
+
+@media (min-width: 981px) {
+  /* Size the headline to the copy column, not the viewport. */
+  .hero-copy h1 {
+    font-size: clamp(3.4rem, 16.5cqi, 6.5rem);
+  }
 }
 
 .hero-copy::after {
