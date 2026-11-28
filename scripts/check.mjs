@@ -13,6 +13,8 @@ const requiredFiles = [
   "404.html",
   "sitemap.xml",
   "robots.txt",
+  "favicon.png",
+  "favicon.ico",
   "assets/styles.css",
   "assets/site.js",
   "assets/images/hero-living-v3.webp",
@@ -30,6 +32,7 @@ for (const file of pages) {
   if (!html.includes("<title>")) problems.push("title");
   if (!html.includes('name="description"')) problems.push("description");
   if (!html.includes('rel="canonical"')) problems.push("canonical");
+  if (!html.includes('rel="icon" href="/favicon.png"')) problems.push("favicon");
   if (!html.includes("<h1")) problems.push("h1");
   if (!html.includes('lang="en-AU"')) problems.push("language");
   if (expectedSiteUrl && !html.includes(`href="${expectedSiteUrl}`)) {
